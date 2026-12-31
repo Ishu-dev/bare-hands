@@ -67,7 +67,7 @@ export class Shadows {
     }
     for (const id of [...this.held.keys()]) if (!live.has(id)) this.release(id, view);
     for (const a of this.free) {
-      a.age += dt; a.grow = Math.min(1, a.grow + dt * 3);
+      a.age += dt; a.grow = Math.min(1, a.grow + dt * 3); if (a.s > .14) a.s += (.14 - a.s) * Math.min(1, dt * 4); // a hand near the camera should not make a giant
       if (a.kind === 'bird') { a.walk += dt * 13; a.vy = Math.max(-.34, a.vy - dt * .5); a.x += a.vx * dt; a.y += a.vy * dt; a.s *= 1 - dt * .16; continue; }
       const foot = { rabbit: 1.5, fox: 1.62, peacock: 1.47 }[a.kind] * a.s, base = FLOOR - foot;
       a.vy += dt * 2.6; a.y += a.vy * dt; if (a.y > base) { a.y = base; a.vy = 0; a.landed ??= a.age; }
