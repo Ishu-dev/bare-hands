@@ -1,0 +1,17 @@
+:root{--paper:#fff3d6;--ink:#1a1220;--hot:#ff5b3a;--sun:#ffd84d}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#120d14;color:var(--paper);font:600 15px/1.4 "Schibsted Grotesk",system-ui,sans-serif}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block}#cam{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none}
+button,select{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{position:fixed;top:max(16px,env(safe-area-inset-top));left:20px;right:20px;pointer-events:none;display:flex;gap:16px;align-items:center}
+header b{font:400 24px/1 "Bagel Fat One";color:var(--sun)}#hint{margin:0;background:var(--ink);padding:8px 14px;border-radius:6px;max-width:74ch}
+nav{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:20px;display:flex;gap:6px}
+nav button{background:var(--ink);width:92px;padding:6px 0 9px;border-radius:8px;display:grid;justify-items:center;transition:transform .15s,background .15s}nav canvas{width:52px;height:52px;display:block}
+nav button:hover{transform:translateY(-3px)}nav button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+#tools{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:20px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:62vw}
+#tools button,#tools select{background:var(--ink);padding:10px 14px;border-radius:8px;min-height:44px}#tools button:hover{background:#34263f}#tools .on{background:var(--paper);color:var(--ink)}
+#start{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:6vmin 7vw;background:linear-gradient(90deg,rgba(18,13,20,.93) 0 34%,rgba(18,13,20,0) 72%)}
+#start h1{font:400 clamp(72px,15vw,210px)/.8 "Bagel Fat One";color:var(--sun);margin:0 0 .22em;letter-spacing:-.02em}#start p{max-width:36ch;font-size:19px;margin:0 0 24px}#start .fine{font-size:14px;margin:18px 0 0;font-weight:450}
+.big{background:var(--hot);color:#1a0b06;font-weight:700;font-size:18px;padding:15px 24px;border-radius:10px;margin:0 8px 8px 0}.big:hover{background:#ff7a5e}.quiet{background:var(--paper);color:var(--ink)}.quiet:hover{background:#fff}
+body:not(.live) nav,body:not(.live) #tools,body:not(.live) header{display:none}.live #start{display:none}
+@media(max-width:760px){#start{background:rgba(18,13,20,.72)}nav{left:12px;right:12px;gap:4px}nav button{flex:1;width:auto;font-size:13px}nav canvas{width:42px;height:42px}#tools{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 96px);right:12px;left:12px;max-width:none;justify-content:center}header{left:12px;right:12px;flex-direction:column;align-items:flex-start;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

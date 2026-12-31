@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Hand gestures starter</title>
+<style>body{margin:0;background:#111;color:#fff;font:16px system-ui}canvas{display:block;width:100vw;height:100vh;object-fit:contain}button{position:fixed;left:16px;top:16px;font:inherit;padding:12px 18px}</style>
+<canvas id="c" width="1280" height="720"></canvas><video id="v" hidden></video><button id="b">Start camera</button>
+<script type="module">
+import { Tracker, Gestures, openCamera, BONES } from './hands.js';
+const g = c.getContext('2d'); let blocks = [{ x: .5, y: .5 }, { x: 1.2, y: .4 }];
+b.onclick = async () => {
+  try {
+    b.textContent = 'Loading'; await openCamera(v); const tracker = await Tracker.create({ hands: 2 }), gestures = new Gestures(); b.remove();
+    const held = new Map();
+    const loop = (now) => {
+      requestAnimationFrame(loop);
+      const raw = tracker.read(v, now); if (!raw) return;                  // no new camera frame
+      const { hands, events } = gestures.update(raw.hands, now);
+      for (const e of events) {                                            // pinch near a block picks it up
+        if (e.type === 'pinchstart') { const k = blocks.find((k) => Math.hypot(k.x - e.x, k.y - e.y) < .1); if (k) held.set(e.hand.id, k); }
+        if (e.type === 'pinchend') held.delete(e.hand.id);
+      }
+      for (const h of hands) { const k = held.get(h.id); if (k) { k.x = h.pinch.x; k.y = h.pinch.y; } }
+      c.width = 720 * raw.aspect; g.setTransform(720, 0, 0, 720, 0, 0);    // now draw in stage units
+      g.save(); g.translate(raw.aspect, 0); g.scale(-1, 1); g.drawImage(v, 0, 0, raw.aspect, 1); g.restore();
+      g.fillStyle = '#ff5b3a'; for (const k of blocks) g.fillRect(k.x - .06, k.y - .06, .12, .12);
+      g.strokeStyle = '#ffd84d'; g.lineWidth = .005;
+      for (const h of hands) { for (const [p, q] of BONES) { g.beginPath(); g.moveTo(h.points[p].x, h.points[p].y); g.lineTo(h.points[q].x, h.points[q].y); g.stroke(); }
+        g.fillStyle = '#fff'; g.font = '.04px system-ui'; g.fillText(h.pose, h.palm.x, h.palm.y); }
+    };
+    requestAnimationFrame(loop);
+  } catch (e) { b.textContent = `Could not start: ${e.name}`; }
+};
+</script>
